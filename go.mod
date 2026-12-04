@@ -3,6 +3,9 @@ module github.com/JPaiv/Allostat
 go 1.26.0
 
 require (
+	github.com/go-logr/logr v1.4.3
+	k8s.io/api v0.37.3
+	k8s.io/apimachinery v0.37.3
 	github.com/go-logr/logr v1.4.4
 	k8s.io/api v0.37.2
 	k8s.io/apimachinery v0.37.2
