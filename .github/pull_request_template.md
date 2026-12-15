@@ -1,3 +1,5 @@
+<!-- Use a Conventional Commit title, e.g. "fix: keep the original deadline". -->
+
 ## What and why
 
 <!-- One or two sentences. Link the issue. -->

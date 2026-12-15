@@ -12,4 +12,4 @@ Include the smallest input that shows the problem.
 
 ## Supported versions
 
-There is no release yet. Only the `main` branch gets fixes.
+Only the `main` branch gets fixes.

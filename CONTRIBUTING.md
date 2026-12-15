@@ -18,6 +18,20 @@ Allostat is early research code. Issues and pull requests are welcome.
 - **New behaviour has a test.**
 - Keep comments and documentation short and in simple English.
 
+## Pull request titles
+
+Use a [Conventional Commit](https://www.conventionalcommits.org/) title.
+Squash the PR with that title so Release Please can read it on `main`.
+
+- `feat(cli): explain a refusal` adds a feature.
+- `fix: keep the original deadline` fixes a bug.
+- `deps: update the Kubernetes modules` updates a dependency.
+
+Use `perf` for performance changes and `revert` for reversions. Other
+allowed types are `build`, `chore`, `ci`, `docs`, `refactor`, `style` and
+`test`. Add `!` before the colon for a breaking change and explain the
+migration in the PR.
+
 ## Development
 
 ```sh

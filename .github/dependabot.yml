@@ -2,6 +2,8 @@ version: 2
 updates:
   - package-ecosystem: gomod
     directory: /
+    commit-message:
+      prefix: deps
     schedule:
       interval: weekly
     groups:
@@ -12,5 +14,7 @@ updates:
           - k8s.io/client-go
   - package-ecosystem: github-actions
     directory: /
+    commit-message:
+      prefix: ci
     schedule:
       interval: weekly

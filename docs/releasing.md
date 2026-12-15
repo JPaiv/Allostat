@@ -1,37 +1,55 @@
 # How to make a release
 
-Push a version tag to publish a release. A push to `main` or a pull
-request only runs CI.
+[Release Please](https://github.com/googleapis/release-please) proposes
+a version and updates the changelog in a PR. Only a signed tag starts
+publication.
 
-## Steps
+## Prepare the release
 
-1. In `CHANGELOG.md`, write the section of the version and put the date
-   in its title, for example `## v0.1.0 - 2026-12-15`. Merge that to `main`.
-2. Tag that commit on `main` and push the tag.
+1. Squash changes into `main` with their [PR titles](../CONTRIBUTING.md#pull-request-titles).
+   Release Please updates one release PR as changes land.
+2. Review the notes in `CHANGELOG.md` and the version in
+   `.release-please-manifest.json`. Fixes and dependencies bump the patch
+   version. Features bump the minor version. Before 1.0, breaking changes
+   also bump the minor version.
+3. If GitHub asks, approve the CI runs for the bot PR. Merge the PR when
+   the checks pass. Wait for CI on the merge commit.
 
-   ```sh
-   git tag -s v0.1.0 -m v0.1.0
-   git push origin v0.1.0
-   ```
+## Sign and publish
 
-3. Watch the `Release` workflow. It stops before it publishes if the tag
-   is not on `main`, if a test fails, or if the changelog lacks a single
-   dated entry with notes for the version.
+Use the merge commit of the release PR, even if `main` has moved on.
+For example, replace the PR number and version below with the ones
+you reviewed. Use a signing key registered with GitHub.
 
-## What the workflow publishes
+```sh
+pr=123
+version=v0.2.0
+git fetch --no-tags origin main
+commit=$(gh pr view "$pr" --json mergeCommit --jq .mergeCommit.oid)
+git merge-base --is-ancestor "$commit" origin/main &&
+  git tag -s "$version" -m "$version" "$commit" &&
+  git push origin "refs/tags/$version"
+```
 
-- The image `ghcr.io/jpaiv/allostat:<version>`, for `amd64` and `arm64`.
-  The install file uses the version tag.
-- A release page with the section from the changelog and `install.yaml`,
-  one file with the resource types, the access rules and the deployment
-  of that version.
+The `Release` workflow checks the signature, commit, version, tests and
+dated notes. It publishes the Linux amd64 and arm64 images, checks the
+image version and attaches `install.yaml` to the GitHub release.
 
-## The first release only
+Check that the image can be pulled without signing in. The install file
+uses `ghcr.io/jpaiv/allostat` with the release tag.
 
-GitHub makes a new package private. After the first release, open the
-package `allostat` on GitHub, go to its settings and make it public.
-Until then nobody else can pull the image.
+## If a release fails
 
-## If a release is wrong
+Keep the tag in place. Retry a failed job for a temporary error. For a
+code change, fix the problem on `main` and release a new version.
 
-Do not move a tag. Correct the problem and release the next version.
+The last job removes `autorelease: pending` from the merged PR so the
+next release PR can open. If only that job failed, retry it after checking
+the release page and image. If you abandon a version, remove the label
+from its merged PR before preparing the fix.
+
+## Repository settings
+
+Use the PR title as the default squash commit title. The Release PR
+workflow uses the repository token. GitHub must allow Actions to create
+pull requests. The job never approves or merges a PR.
