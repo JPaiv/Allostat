@@ -1,6 +1,7 @@
 # Install
 
-Until the first release, [build from source](#build-from-the-source).
+Choose a [published version](https://github.com/JPaiv/Allostat/releases)
+or [build from source](#build-from-the-source).
 
 ## Install a release
 
@@ -75,7 +76,7 @@ twice.
 | Flag | Default | What it does |
 |---|---|---|
 | `--leader-elect` | `true` | Only one coordinator decides. |
-| `--release-retry` | `30s` | Wait before the coordinator looks again for evidence that closes an overdue or failed grant. |
+| `--release-retry` | `30s` | Time between checks of an overdue or failed grant. A new `True` observation about the target triggers an earlier check. |
 | `--metrics-bind-address` | `:8080` | Address of the metrics endpoint. |
 | `--health-probe-bind-address` | `:8081` | Address of `/healthz` and `/readyz`. |
 
