@@ -1,9 +1,15 @@
 # Install
 
-This page says how to run the coordinator in a Kubernetes cluster.
+Until the first release, [build from source](#build-from-the-source).
 
-No image is published yet. Until the first release you build the image
-yourself and give it to your cluster.
+## Install a release
+
+```sh
+kubectl apply -f https://github.com/JPaiv/Allostat/releases/download/v0.1.0/install.yaml
+```
+
+Replace `v0.1.0` with the version you want. The install file uses the
+image with that tag. See the [changelog](../CHANGELOG.md).
 
 ## What is installed
 
@@ -16,7 +22,7 @@ yourself and give it to your cluster.
 The coordinator reads and decides in every namespace. It needs no access
 to your targets and has none.
 
-## Steps
+## Build from the source
 
 1. Build the image. This needs Docker.
 
@@ -49,7 +55,7 @@ to your targets and has none.
    kubectl -n allostat-system get pods
    ```
 
-   Both pods must be `Running` and ready. One of them decides; the other
+   Both pods must be `Running` and ready. One makes decisions and the other
    waits to take over.
 
 ## Two processes

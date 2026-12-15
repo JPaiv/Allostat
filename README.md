@@ -146,14 +146,14 @@ fails if two nodes of one shard were ever out together. The code is in
 
 ## Install
 
-`config/` has everything to run the coordinator in a cluster: the resource
-types, the access rules and a deployment. No image is published yet, so
-you build it yourself. See [Install](docs/install.md).
+Each release bundles the resource types, access rules and deployment
+in `install.yaml`. Until the first release, build the image locally and
+install the files in `config/`. See [Install](docs/install.md).
 
 ## Planned
 
-Next is the first release, with a published image. The order after that
-is in the [roadmap](ROADMAP.md).
+The [changelog](CHANGELOG.md) lists the changes for `v0.1.0`.
+The [roadmap](ROADMAP.md) covers the next steps.
 
 ## Development
 

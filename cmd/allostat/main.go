@@ -1,6 +1,7 @@
 // Command allostat runs the coordinator.
 //
 // `allostat replay` checks decision records instead; see replay.go.
+// `allostat version` prints the version.
 package main
 
 import (
@@ -21,7 +22,14 @@ import (
 	"github.com/JPaiv/Allostat/internal/controller"
 )
 
+// version is set when a release is built.
+var version = "dev"
+
 func main() {
+	if len(os.Args) > 1 && os.Args[1] == "version" {
+		fmt.Println(version)
+		return
+	}
 	if len(os.Args) > 1 && os.Args[1] == "replay" {
 		if err := replay(os.Args[2:], os.Stdin, os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, err)
