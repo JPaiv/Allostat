@@ -5,14 +5,10 @@ can move when a real user needs something else first.
 
 What is done is in the [README](README.md).
 
-## 1. Make it possible to run
+[v0.1.0](https://github.com/JPaiv/Allostat/releases/tag/v0.1.0) is available.
+See the [quickstart](docs/quickstart.md) and [install guide](docs/install.md).
 
-- Publish `v0.1.0`.
-
-See the [quickstart](docs/quickstart.md), [Install](docs/install.md) and
-[How to make a release](docs/releasing.md).
-
-## 2. Make it easy to use from a controller
+## 1. Make it easy to use from a controller
 
 - A client. `allostat ask` and `allostat report` as commands, and a small
   Go package that does the same: create the request, wait for the answer,
@@ -22,14 +18,14 @@ See the [quickstart](docs/quickstart.md), [Install](docs/install.md) and
 - `allostat explain <request>`: the decision, its reasons, and what to do
   for each, from [Messages and what to do](docs/messages.md).
 
-## 3. Make it visible
+## 2. Make it visible
 
 - Metrics: decisions by answer and reason; open, overdue and failed
   grants; the time to decide.
 - Events on the request for a grant, a refusal and a release.
 - A status on the contract: how many grants are open in each budget.
 
-## 4. Close the known limits
+## 3. Close the known limits
 
 - A requester that starts after the deadline can act on a grant that was
   released.
@@ -39,7 +35,7 @@ See the [quickstart](docs/quickstart.md), [Install](docs/install.md) and
 - A ledger that is deleted between the two writes of a grant can open a
   gap.
 
-## 5. Widen the contract
+## 4. Widen the contract
 
 These wait for a user who needs them.
 
@@ -48,7 +44,7 @@ These wait for a user who needs them.
 - A dry run: decide and record, but mark the answer as advice.
 - A check of a contract when it is written.
 
-## 6. A stable API
+## 5. A stable API
 
 - From `v1alpha1` to `v1beta1`, with a plan for the change and a promise
   that old records can still be played.
