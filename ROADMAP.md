@@ -7,12 +7,10 @@ What is done is in the [README](README.md).
 
 ## 1. Make it possible to run
 
-The first release, `v0.1`.
-
-- A release process: tags, a changelog, and the image published from CI.
+- Publish `v0.1.0`.
 - A quickstart: install on a local cluster and run one contract by hand.
 
-The image and the install files are there: see [Install](docs/install.md).
+See [Install](docs/install.md) and [How to make a release](docs/releasing.md).
 
 ## 2. Make it easy to use from a controller
 

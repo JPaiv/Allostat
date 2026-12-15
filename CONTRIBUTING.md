@@ -29,6 +29,10 @@ make test         # downloads a test API server on the first run
 The files `api/**/zz_generated.deepcopy.go` and `config/crd/` come from
 `make generate` and are committed. Do not edit them by hand.
 
+## Releases
+
+See [How to make a release](docs/releasing.md).
+
 ## License
 
 By contributing you agree that your contribution is licensed under
