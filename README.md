@@ -5,6 +5,9 @@ system-level conditions, through operational contracts and coordination.
 
 Status: early research code. Nothing here is ready for production.
 
+[Try the quickstart](docs/quickstart.md) to see one restart granted and
+another refused on a local Kubernetes cluster.
+
 The name comes from allostasis: staying stable by changing. A fleet is
 never at rest, so the goal is not to hold it still but to let it change
 without breaking. The project was first called Homeostat.

@@ -159,7 +159,7 @@ type ObservationList struct {
 // +kubebuilder:printcolumn:name="Action",type=string,JSONPath=`.spec.action`
 // +kubebuilder:printcolumn:name="Target",type=string,JSONPath=`.spec.target.name`
 // +kubebuilder:printcolumn:name="Decision",type=string,JSONPath=`.status.decision`
-// +kubebuilder:printcolumn:name="Deadline",type=date,JSONPath=`.status.deadline`
+// +kubebuilder:printcolumn:name="Deadline",type=string,JSONPath=`.status.deadline`
 // +kubebuilder:printcolumn:name="Result",type=string,JSONPath=`.spec.result.outcome`
 // +kubebuilder:printcolumn:name="Released",type=date,JSONPath=`.status.released.at`
 // +kubebuilder:validation:XValidation:rule="!has(self.spec.result) || (has(self.status) && has(self.status.decision) && self.status.decision == 'Granted')",message="a result can be reported only for a granted request"

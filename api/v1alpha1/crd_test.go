@@ -2,6 +2,7 @@ package v1alpha1_test
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -13,6 +14,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/client-go/discovery"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/envtest"
 	"sigs.k8s.io/yaml"
@@ -427,6 +429,44 @@ func TestCRDs(t *testing.T) {
 		if out.Status.Decision != "" {
 			t.Fatalf("a create or update of the object must not set the status, got %q", out.Status.Decision)
 		}
+	})
+
+	t.Run("kubectl shows the exact deadline of a new grant", func(t *testing.T) {
+		r := request("deadline")
+		if err := c.Create(ctx, r); err != nil {
+			t.Fatal(err)
+		}
+		decide(t, r, v1alpha1.DecisionGranted)
+
+		// Ask for the same table as kubectl get. A normal GET only checks the stored value.
+		d, err := discovery.NewDiscoveryClientForConfig(cfg)
+		if err != nil {
+			t.Fatal(err)
+		}
+		data, err := d.RESTClient().Get().
+			AbsPath("/apis/allostat.io/v1alpha1/namespaces", r.Namespace, "actionrequests", r.Name).
+			SetHeader("Accept", "application/json;as=Table;g=meta.k8s.io;v=v1").
+			DoRaw(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var table metav1.Table
+		if err := json.Unmarshal(data, &table); err != nil {
+			t.Fatal(err)
+		}
+		if len(table.Rows) != 1 || len(table.Rows[0].Cells) != len(table.ColumnDefinitions) {
+			t.Fatalf("unexpected table: %s", data)
+		}
+		for i, column := range table.ColumnDefinitions {
+			if column.Name == "Deadline" {
+				want := r.Status.Deadline.UTC().Format(metav1.RFC3339Micro)
+				if got := table.Rows[0].Cells[i]; got != want {
+					t.Fatalf("Deadline shows %v, want %s", got, want)
+				}
+				return
+			}
+		}
+		t.Fatal("missing Deadline column")
 	})
 
 	t.Run("status keeps the grant and rejects an unknown decision", func(t *testing.T) {
