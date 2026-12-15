@@ -104,8 +104,9 @@ Without `releaseWhen` only a person closes such a grant. With it, the
 requester must not start the action after the deadline, because the grant
 may be gone by then.
 
-The coordinator looks at a stuck grant again when a new observation about
-its target comes in, and at least every 30 seconds (`--release-retry`).
+A new `True` observation about the target makes the coordinator check a
+stuck grant again. It also checks every 30 seconds by default
+(`--release-retry`).
 
 A requester acts only on a grant it has read. No answer means no new
 action, and a request can say until when its requester waits
@@ -150,15 +151,13 @@ fails if two nodes of one shard were ever out together. The code is in
 
 ## Install
 
-## Install
-
 Each release bundles the resource types, access rules and deployment
-in `install.yaml`. Until the first release, build the image locally and
-install the files in `config/`. See [Install](docs/install.md).
+in `install.yaml`. See [Install](docs/install.md) for how to use a
+release or build from source.
 
-## Planned
+## Releases and plans
 
-The [changelog](CHANGELOG.md) lists the changes for `v0.1.0`.
+The [changelog](CHANGELOG.md) lists the changes in each version.
 The [roadmap](ROADMAP.md) covers the next steps.
 
 ## Development
