@@ -14,4 +14,5 @@ The first release.
 - `allostat version` prints the build version.
 - One install file deploys the coordinator and its access rules and
   resource types.
+- The quickstart shows how two controllers share one restart budget.
 - Guides cover contracts, messages, missing answers and installation.
